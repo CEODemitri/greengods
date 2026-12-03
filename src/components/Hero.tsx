@@ -193,7 +193,7 @@ export const Hero: React.FC<HeroProps> = ({
     <section
       ref={heroRef}
       id="hero"
-      className="relative w-full h-[calc(100vh-72px)] min-h-[600px] sm:min-h-[640px] overflow-hidden select-none border-b border-[#E5E5E5] flex flex-col justify-between"
+      className="relative w-full min-h-[calc(100vh-72px)] sm:h-[calc(100vh-72px)] sm:min-h-[640px] overflow-hidden select-none border-b border-[#E5E5E5] flex flex-col justify-between"
       aria-label="GreenGods Hero Showcase"
     >
       {/* ============================================================== */}
@@ -239,23 +239,23 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* ============================================================ */}
         {/* LOWER BLACK REGION: Left Single Content Column +             */}
-        {/* Right-Aligned GreenGods Zeus Figure (hidden on mobile)       */}
+        {/* Right-Aligned GreenGods Zeus Figure (stacked on mobile)      */}
         {/* ============================================================ */}
-        <div className="relative z-30 flex-1 min-h-0 w-full grid grid-cols-1 sm:grid-cols-12 items-end gap-6 lg:gap-10 pt-4 sm:pt-6">
-          {/* Single Unified Content Column (7 cols on sm+, full on mobile) */}
-          <div className="sm:col-span-7 flex flex-col justify-end pb-2 sm:pb-4 space-y-4 sm:space-y-5">
+        <div className="relative z-30 flex-1 min-h-0 w-full grid grid-cols-1 sm:grid-cols-12 items-end gap-4 sm:gap-6 lg:gap-10 pt-2 sm:pt-6">
+          {/* Single Unified Content Column (below image on mobile, left 7 cols on sm+) */}
+          <div className="order-2 sm:order-1 sm:col-span-7 flex flex-col justify-end pb-2 sm:pb-4 space-y-3 sm:space-y-5">
             <h1
               ref={leftHeadingRef}
-              className="font-display text-[26px] min-[375px]:text-[28px] sm:text-[28px] md:text-[34px] lg:text-[42px] xl:text-[46px] 2xl:text-[50px] font-bold text-white leading-[1.15] sm:leading-[1.12] tracking-[-0.02em] [text-wrap:balance] max-w-[600px]"
+              className="font-display text-[25px] min-[375px]:text-[27px] sm:text-[28px] md:text-[34px] lg:text-[42px] xl:text-[46px] 2xl:text-[50px] font-bold text-white leading-[1.15] sm:leading-[1.12] tracking-[-0.02em] [text-wrap:balance] max-w-[600px]"
             >
               {HERO_CONTENT.headline}
             </h1>
 
             <div
               ref={rightDescRef}
-              className="flex flex-col space-y-4 sm:space-y-5"
+              className="flex flex-col space-y-3.5 sm:space-y-5"
             >
-              <p className="text-[13.5px] sm:text-[13.5px] md:text-[14.5px] lg:text-[15.5px] xl:text-[16px] leading-[1.6] text-[#D1D5DB] font-inter max-w-[520px]">
+              <p className="text-[13px] min-[390px]:text-[13.5px] md:text-[14.5px] lg:text-[15.5px] xl:text-[16px] leading-[1.55] sm:leading-[1.6] text-[#D1D5DB] font-inter max-w-[520px]">
                 {HERO_CONTENT.description}
               </p>
 
@@ -305,10 +305,10 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           </div>
 
-          {/* Right Visual Anchor: GreenGods Zeus Character (hidden on mobile < 640px) */}
+          {/* Visual Anchor: GreenGods Zeus Character (centered above copy on mobile, right 5 cols on sm+) */}
           <div
             ref={imageRef}
-            className="hidden sm:flex sm:col-span-5 h-full min-h-0 items-end justify-end pointer-events-none relative"
+            className="order-1 sm:order-2 flex sm:col-span-5 h-[220px] min-[390px]:h-[250px] min-[440px]:h-[275px] sm:h-full min-h-0 items-end justify-center sm:justify-end pointer-events-none relative"
           >
             {!imgError ? (
               <img
@@ -324,11 +324,11 @@ export const Hero: React.FC<HeroProps> = ({
                     'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%), linear-gradient(to top, transparent 0%, black 7%, black 100%)',
                   maskComposite: 'intersect',
                 }}
-                className="max-h-full max-w-full w-auto h-auto object-contain object-bottom select-none"
+                className="max-h-full max-w-full w-auto h-full sm:h-auto object-contain object-bottom select-none"
                 loading="eager"
               />
             ) : (
-              <div className="w-full max-w-[360px] h-[340px] border border-[#222222] bg-[#0A0A0A] flex flex-col items-center justify-center p-6 text-center">
+              <div className="w-full max-w-[360px] h-[220px] sm:h-[340px] border border-[#222222] bg-[#0A0A0A] flex flex-col items-center justify-center p-6 text-center">
                 <LogoMark className="w-10 h-10 mb-3" color="#FFFFFF" />
                 <span className="font-display text-xs uppercase tracking-[0.2em] text-white">
                   {BRAND_INFO.name}

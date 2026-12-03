@@ -39,7 +39,7 @@ High-contrast architectural palette built around pure white, obsidian black, neu
 ### 3. Elements
 
 - **Sharp Geometry (`0px` Radius):** Buttons and form controls strictly enforce sharp architectural corners (`border-radius: 0px`).
-- **Hero Visual Integration:** Split white/black canvas meeting directly at the hero text baseline, paired with a single-column value proposition on the left and a custom green Greek-deity (`zeus`) portrait blended into the `#000000` ground on the right (hidden below `640px` for clean mobile legibility).
+- **Hero Visual Integration:** Split white/black canvas meeting directly at the hero text baseline, paired with a single-column value proposition and the custom green Greek-deity (`zeus`) portrait blended into the `#000000` ground (stacked centered above the copy on mobile, and aligned to the right on tablet/desktop).
 - **Hairline Cards:** Flat surface hierarchy (`#F5F5F5` on `#FAFAFA`) with `1px` `#E5E5E5` borders (and `#E63946` highlight on featured services), zero nested boxes.
 - **Interactive Booking Flow:** Service cards pre-populate the booking dropdown and jump smoothly to `#booking`, with real-time price summary updates, inline validation, `localStorage` draft persistence, and a submission confirmation state.
 - **Custom Inline Icons:** Lightweight SVG icons (`src/components/Icons.tsx`) featuring a custom emerald laurel-wreath & Zeus lightning bolt `LogoMark` (mirrored in the inline SVG favicon).

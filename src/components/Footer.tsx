@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import gsap from 'gsap';
+import React, { useEffect, useRef } from 'react';
+import { gsap, prefersReducedMotion } from '../utils/scrollMotion';
 import { BRAND_INFO, NAV_LINKS } from '../data/content';
 import { LogoMark, PhoneIcon, EmailIcon, ClockIcon } from './Icons';
 
@@ -8,7 +8,33 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const colsRef = useRef<HTMLDivElement | null>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      if (colsRef.current) {
+        gsap.from(colsRef.current.children, {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: 'top 90%',
+            once: true,
+          },
+        });
+      }
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleLinkMouseEnter = (index: number) => {
     const el = linkRefs.current[index];
@@ -33,10 +59,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer id="contact" className="w-full bg-[#000000] text-white pt-16 pb-12" aria-label="Footer">
+    <footer
+      ref={footerRef}
+      id="contact"
+      className="w-full bg-[#000000] text-white pt-16 pb-12 overflow-x-hidden"
+      aria-label="Footer"
+    >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Four Columns Layout on Desktop, Single Column on Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-[#333333]">
+        <div
+          ref={colsRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12 border-b border-[#333333]"
+        >
           {/* Col 1: Brand Logo & Tagline */}
           <div className="flex flex-col items-start">
             <button

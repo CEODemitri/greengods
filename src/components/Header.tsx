@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../utils/scrollMotion';
 import { LogoMark } from './Icons';
 import { BRAND_INFO, NAV_LINKS } from '../data/content';
 
@@ -15,6 +15,27 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
   const ctaBtnRef = useRef<HTMLButtonElement | null>(null);
   const navLinkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const drawerCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !progressBarRef.current) return;
+
+    const tween = gsap.to(progressBarRef.current, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.15,
+      },
+    });
+
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
 
   // Logo hover animation with GSAP
   const handleLogoMouseEnter = () => {
@@ -129,6 +150,13 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
       </a>
 
       <header className="sticky top-0 z-40 w-full h-[72px] bg-[#FFFFFF] border-b border-[#E5E5E5] flex items-center">
+        {/* Scroll progress hairline */}
+        <div
+          ref={progressBarRef}
+          aria-hidden="true"
+          className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#E63946] origin-left pointer-events-none"
+          style={{ transform: 'scaleX(0)' }}
+        />
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
           <button

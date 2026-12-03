@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { gsap, prefersReducedMotion } from '../utils/scrollMotion';
 import { SECTION_HEADERS, SERVICES } from '../data/content';
 import { BookingFormData, FormErrors } from '../types';
 import { CheckmarkIcon } from './Icons';
@@ -48,8 +48,67 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLDivElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const summaryRef = useRef<HTMLDivElement | null>(null);
   const submitBtnRef = useRef<HTMLButtonElement | null>(null);
   const successRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      if (headerRef.current) {
+        gsap.from(headerRef.current.children, {
+          y: 18,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: headerRef.current,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      }
+
+      if (formRef.current) {
+        gsap.from(formRef.current, {
+          x: -26,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: formRef.current,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      }
+
+      if (summaryRef.current) {
+        gsap.from(summaryRef.current, {
+          x: 26,
+          opacity: 0,
+          duration: 0.7,
+          delay: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: summaryRef.current,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   // Sync selectedService prop with internal state if it changes externally
   useEffect(() => {
@@ -172,13 +231,14 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
   return (
     <section
+      ref={sectionRef}
       id="booking"
-      className="w-full py-20 bg-[#FAFAFA] border-t border-b border-[#E5E5E5]"
+      className="w-full py-20 bg-[#FAFAFA] border-t border-b border-[#E5E5E5] overflow-x-hidden"
       aria-labelledby="booking-heading"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-14">
+        <div ref={headerRef} className="max-w-3xl mb-14">
           <div className="text-[#E63946] text-[12px] font-semibold uppercase tracking-[0.15em] mb-2 font-inter">
             {SECTION_HEADERS.booking.eyebrow}
           </div>
@@ -237,6 +297,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Form Column (7 cols) */}
             <form
+              ref={formRef}
               onSubmit={handleSubmit}
               noValidate
               className="lg:col-span-7 bg-white border border-[#E5E5E5] card-shadow p-6 sm:p-8 flex flex-col gap-6"
@@ -462,7 +523,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
             </form>
 
             {/* Summary Column (5 cols) */}
-            <div className="lg:col-span-5 bg-[#F5F5F5] border border-[#E5E5E5] card-shadow p-6 sm:p-8 flex flex-col justify-between sticky top-24">
+            <div
+              ref={summaryRef}
+              className="lg:col-span-5 bg-[#F5F5F5] border border-[#E5E5E5] card-shadow p-6 sm:p-8 flex flex-col justify-between sticky top-24"
+            >
               <div>
                 <h3 className="font-sora font-semibold text-[18px] text-black pb-4 border-b border-[#E5E5E5] mb-6">
                   Booking Summary

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { gsap, prefersReducedMotion } from '../utils/scrollMotion';
 import { ChevronIcon, LogoMark } from './Icons';
 import { BRAND_INFO, HERO_CONTENT } from '../data/content';
 import zeusHeroImg from '../assets/images/greengods_zeus_hero_1796320755271.jpg';
@@ -62,10 +62,7 @@ export const Hero: React.FC<HeroProps> = ({
   }, []);
 
   useEffect(() => {
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (prefersReducedMotion()) {
       return;
     }
 
@@ -113,6 +110,34 @@ export const Hero: React.FC<HeroProps> = ({
           },
           '-=0.5'
         );
+
+      // Subtle scrubbed scroll parallax for editorial depth
+      if (heroRef.current && bigTextRef.current) {
+        gsap.to(bigTextRef.current, {
+          y: -28,
+          opacity: 0.45,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      if (heroRef.current && imageRef.current) {
+        gsap.to(imageRef.current, {
+          y: -18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
     }, heroRef);
 
     return () => ctx.revert();

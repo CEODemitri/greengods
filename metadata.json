@@ -1,0 +1,6 @@
+{
+  "name": "GreenGods",
+  "description": "Top tier outdoor care. Book in seconds. Premium landscaping services web application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

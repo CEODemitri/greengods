@@ -1,5 +1,5 @@
 import React from 'react';
-import { TESTIMONIALS } from '../data/content';
+import { SECTION_HEADERS, TESTIMONIALS } from '../data/content';
 
 export const TestimonialsSection: React.FC = () => {
   return (
@@ -12,16 +12,16 @@ export const TestimonialsSection: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
           <div className="text-[#E63946] text-[12px] font-semibold uppercase tracking-[0.15em] mb-2 font-inter">
-            Verified Feedback
+            {SECTION_HEADERS.testimonials.eyebrow}
           </div>
           <h2
             id="testimonials-heading"
             className="font-sora font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
           >
-            What Our Clients Say
+            {SECTION_HEADERS.testimonials.title}
           </h2>
           <p className="font-inter text-[16px] text-[#666666] leading-relaxed">
-            Real feedback from residential and commercial property owners.
+            {SECTION_HEADERS.testimonials.subtitle}
           </p>
         </div>
 

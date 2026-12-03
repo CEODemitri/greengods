@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
-import { BRAND_INFO } from '../data/content';
+import { BRAND_INFO, NAV_LINKS } from '../data/content';
 import { LogoMark, PhoneIcon, EmailIcon, ClockIcon } from './Icons';
 
 interface FooterProps {
@@ -32,13 +32,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     }
   };
 
-  const navLinks = [
-    { label: 'Services', target: 'services' },
-    { label: 'Pricing', target: 'pricing' },
-    { label: 'How It Works', target: 'how-it-works' },
-    { label: 'Contact', target: 'contact' },
-  ];
-
   return (
     <footer id="contact" className="w-full bg-[#000000] text-white pt-16 pb-12" aria-label="Footer">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -67,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Quick Navigation
             </div>
             <nav className="flex flex-col gap-3" aria-label="Footer Links">
-              {navLinks.map((link, index) => (
+              {NAV_LINKS.map((link, index) => (
                 <a
                   key={link.target}
                   ref={(el) => (linkRefs.current[index] = el)}
@@ -114,14 +107,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 4: Guarantee & Service Commitment */}
           <div className="flex flex-col">
             <div className="font-sora font-semibold text-[11px] uppercase tracking-[0.15em] text-[#E63946] mb-4">
-              Quality Guarantee
+              {BRAND_INFO.guaranteeTitle}
             </div>
             <p className="font-inter text-[13px] text-white text-opacity-80 leading-relaxed mb-4">
-              Every job is performed by fully vetted, licensed, and insured exterior maintenance specialists.
+              {BRAND_INFO.guaranteeDescription}
             </p>
             <div className="bg-[#222222] border border-[#333333] p-3 text-[12px] font-inter text-white flex justify-between items-center">
-              <span>Licensed & Insured</span>
-              <span className="text-[#E63946] font-semibold">100% Guaranteed</span>
+              <span>{BRAND_INFO.guaranteeLabel}</span>
+              <span className="text-[#E63946] font-semibold">{BRAND_INFO.guaranteeBadge}</span>
             </div>
           </div>
         </div>
@@ -132,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             {BRAND_INFO.copyright}
           </p>
           <div className="font-inter text-[0.75rem] text-white text-opacity-70">
-            Precision Standards • Zero Friction Scheduling
+            {BRAND_INFO.bottomTagline}
           </div>
         </div>
       </div>

@@ -76,10 +76,12 @@ src/
 ## Working With This Template
 
 ### Customize Content & Pricing
-Edit `src/data/content.ts` to rebrand or adapt this template for any local service business:
-- **`BRAND_INFO`**: Business name, taglines, phone, email, hours, and copyright.
-- **`SERVICES`**: Service titles, descriptions, flat-rate pricing, duration estimates, and optional `"Most Popular"` badge.
-- **`HOW_IT_WORKS_STEPS`** & **`TESTIMONIALS`**: Process steps and client quotes.
+Edit `src/data/content.ts` (single source of truth) to rebrand or adapt this template for any service business while keeping all layout and interactions intact:
+- **`BRAND_INFO`**: Business name, taglines, phone, email, hours, guarantee block, and copyright.
+- **`NAV_LINKS`**: Shared navigation links for both the header and footer.
+- **`HERO_CONTENT`**: Kicker labels, edge-to-edge display word, headline, description, CTA labels, and trust stats.
+- **`SECTION_HEADERS`**: Eyebrow, title, and subtitle copy for every page section.
+- **`SERVICES`**, **`HOW_IT_WORKS_STEPS`**, & **`TESTIMONIALS`**: Service cards, pricing, process steps, and client quotes.
 
 ### Customize Visual Tokens
 - Update color variables and global rules in `src/index.css`.

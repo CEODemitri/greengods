@@ -1,5 +1,5 @@
 import React from 'react';
-import { HOW_IT_WORKS_STEPS } from '../data/content';
+import { HOW_IT_WORKS_STEPS, SECTION_HEADERS } from '../data/content';
 
 export const HowItWorks: React.FC = () => {
   return (
@@ -12,16 +12,16 @@ export const HowItWorks: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <div className="text-[#E63946] text-[12px] font-semibold uppercase tracking-[0.15em] mb-2 font-inter">
-            Seamless Execution
+            {SECTION_HEADERS.howItWorks.eyebrow}
           </div>
           <h2
             id="how-it-works-heading"
             className="font-sora font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
           >
-            How It Works
+            {SECTION_HEADERS.howItWorks.title}
           </h2>
           <p className="font-inter text-[16px] text-[#666666] leading-relaxed">
-            Three simple steps. One immaculate outdoor space.
+            {SECTION_HEADERS.howItWorks.subtitle}
           </p>
         </div>
 

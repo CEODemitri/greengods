@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ChevronIcon, LogoMark } from './Icons';
+import { BRAND_INFO, HERO_CONTENT } from '../data/content';
 import zeusHeroImg from '../assets/images/greengods_zeus_hero_1796320755271.jpg';
 
 interface HeroProps {
@@ -190,9 +191,9 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="relative w-full flex flex-col items-center pt-1 shrink-0 z-10">
           <div ref={badgeRef} className="mb-1.5 sm:mb-2">
             <span className="inline-flex items-center gap-2 text-[#555555] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em]">
-              <span>Top Tier Outdoor Care</span>
+              <span>{HERO_CONTENT.kickerLeft}</span>
               <span aria-hidden="true" className="text-[#E63946]">·</span>
-              <span>Book in Seconds</span>
+              <span>{HERO_CONTENT.kickerRight}</span>
             </span>
           </div>
 
@@ -202,7 +203,7 @@ export const Hero: React.FC<HeroProps> = ({
             aria-hidden="true"
           >
             <span className="w-full flex justify-between items-baseline font-sora font-black font-extrabold text-[34px] min-[375px]:text-[42px] min-[440px]:text-[52px] sm:text-[76px] md:text-[98px] lg:text-[132px] xl:text-[166px] text-black [-webkit-text-stroke:1px_currentColor] sm:[-webkit-text-stroke:1.5px_currentColor] lg:[-webkit-text-stroke:2px_currentColor] [paint-order:stroke_fill] leading-none uppercase">
-              {'BEAUTIFULER'.split('').map((char, index) => (
+              {HERO_CONTENT.displayWord.split('').map((char, index) => (
                 <span key={index} className="inline-block leading-none">
                   {char}
                 </span>
@@ -222,7 +223,7 @@ export const Hero: React.FC<HeroProps> = ({
               ref={leftHeadingRef}
               className="font-sora text-[26px] min-[375px]:text-[28px] sm:text-[28px] md:text-[34px] lg:text-[42px] xl:text-[46px] 2xl:text-[50px] font-bold text-white leading-[1.15] sm:leading-[1.12] tracking-[-0.03em] [text-wrap:balance] max-w-[600px]"
             >
-              Empowering Outdoor Spaces with Precision and Purpose.
+              {HERO_CONTENT.headline}
             </h1>
 
             <div
@@ -230,7 +231,7 @@ export const Hero: React.FC<HeroProps> = ({
               className="flex flex-col space-y-4 sm:space-y-5"
             >
               <p className="text-[13.5px] sm:text-[13.5px] md:text-[14.5px] lg:text-[15.5px] xl:text-[16px] leading-[1.6] text-[#D1D5DB] font-inter max-w-[520px]">
-                GreenGods delivers transparent flat-rate pricing, certified outdoor care experts, and instant appointment booking in under 60 seconds.
+                {HERO_CONTENT.description}
               </p>
 
               {/* Action Buttons */}
@@ -242,7 +243,7 @@ export const Hero: React.FC<HeroProps> = ({
                   onMouseLeave={handlePrimaryLeave}
                   className="bg-[#E63946] text-white no-radius px-5 sm:px-6 xl:px-7 py-3 sm:py-3.5 text-[11px] sm:text-[12px] xl:text-[13px] font-semibold uppercase tracking-widest transition-colors cursor-pointer border-none shadow-lg whitespace-nowrap shrink-0"
                 >
-                  Book a Service
+                  {HERO_CONTENT.primaryCta}
                 </button>
 
                 <button
@@ -252,19 +253,29 @@ export const Hero: React.FC<HeroProps> = ({
                   onMouseLeave={handleSecondaryLeave}
                   className="border border-[#666666] text-[#CCCCCC] no-radius px-5 sm:px-6 py-3 sm:py-3.5 text-[11px] sm:text-[12px] xl:text-[13px] font-semibold uppercase tracking-widest bg-transparent hover:border-[#E63946] hover:text-[#E63946] transition-all cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  View Pricing
+                  {HERO_CONTENT.secondaryCta}
                 </button>
               </div>
 
               {/* Clean Unboxed Trust Indicators */}
               <div className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 pt-1 text-[10.5px] sm:text-[11px] xl:text-[12px] font-medium uppercase tracking-wider text-[#999999]">
-                <span className="whitespace-nowrap shrink-0">
-                  <strong className="text-white font-semibold">4.9 / 5</strong> Rating
-                </span>
-                <span aria-hidden="true" className="text-[#555555] select-none shrink-0">·</span>
-                <span className="whitespace-nowrap shrink-0">Licensed &amp; Insured</span>
-                <span aria-hidden="true" className="text-[#555555] select-none shrink-0">·</span>
-                <span className="whitespace-nowrap shrink-0">1,200+ Yards Done</span>
+                {HERO_CONTENT.trustStats.map((stat, idx) => (
+                  <React.Fragment key={stat.label}>
+                    {idx > 0 && (
+                      <span aria-hidden="true" className="text-[#555555] select-none shrink-0">
+                        ·
+                      </span>
+                    )}
+                    <span className="whitespace-nowrap shrink-0">
+                      {stat.highlight && (
+                        <>
+                          <strong className="text-white font-semibold">{stat.highlight}</strong>{' '}
+                        </>
+                      )}
+                      {stat.label}
+                    </span>
+                  </React.Fragment>
+                ))}
               </div>
             </div>
           </div>
@@ -277,7 +288,7 @@ export const Hero: React.FC<HeroProps> = ({
             {!imgError ? (
               <img
                 src={zeusHeroImg}
-                alt="GreenGods emerald Greek deity holding botanical lightning staff"
+                alt={HERO_CONTENT.imageAlt}
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 style={{
@@ -295,7 +306,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="w-full max-w-[360px] h-[340px] border border-[#222222] bg-[#0A0A0A] flex flex-col items-center justify-center p-6 text-center">
                 <LogoMark className="w-10 h-10 mb-3" color="#FFFFFF" />
                 <span className="font-sora text-xs uppercase tracking-[0.2em] text-white">
-                  GreenGods Outdoor Care
+                  {BRAND_INFO.name}
                 </span>
               </div>
             )}
@@ -310,7 +321,7 @@ export const Hero: React.FC<HeroProps> = ({
             aria-label="Scroll to services"
           >
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-medium whitespace-nowrap">
-              Explore Rates &amp; Services
+              {HERO_CONTENT.scrollLabel}
             </span>
             <ChevronIcon
               direction="down"

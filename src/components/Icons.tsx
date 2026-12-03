@@ -9,12 +9,19 @@ interface IconProps {
  * Geometric Brand Logo Mark
  * Minimal geometric mark combining a leaf shape with a precision architectural line.
  */
-export const LogoMark: React.FC<{ className?: string; color?: string; id?: string }> = ({
+export const LogoMark: React.FC<{
+  className?: string;
+  color?: string;
+  id?: string;
+  svgRef?: React.Ref<SVGSVGElement>;
+}> = ({
   className = 'w-8 h-8',
   color = 'currentColor',
   id = 'logo-leaf-mark',
+  svgRef,
 }) => (
   <svg
+    ref={svgRef}
     id={id}
     className={className}
     viewBox="0 0 32 32"

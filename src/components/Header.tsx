@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { LogoMark } from './Icons';
-import { BRAND_INFO } from '../data/content';
+import { BRAND_INFO, NAV_LINKS } from '../data/content';
 
 interface HeaderProps {
   activeSection?: string;
@@ -118,13 +118,6 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  const navLinks = [
-    { label: 'Services', target: 'services' },
-    { label: 'Pricing', target: 'pricing' },
-    { label: 'How It Works', target: 'how-it-works' },
-    { label: 'Contact', target: 'contact' },
-  ];
-
   return (
     <>
       {/* Skip to main content link for accessibility */}
@@ -145,24 +138,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
             aria-label={`${BRAND_INFO.name} home`}
           >
             <div className="w-8 h-8 flex items-center justify-center">
-              <svg
-                ref={logoMarkRef}
-                className="w-8 h-8"
-                viewBox="0 0 32 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="GreenGods logo"
-              >
-                <path
-                  d="M16 2L6 12C6 12 6 22 16 22C26 22 26 12 26 12L16 2Z"
-                  stroke="black"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                />
-                <path d="M16 2V22" stroke="black" strokeWidth="2" strokeLinecap="square" />
-                <path d="M6 12H26" stroke="black" strokeWidth="1" strokeDasharray="2 2" />
-              </svg>
+              <LogoMark svgRef={logoMarkRef} className="w-8 h-8" color="#000000" />
             </div>
             <span className="font-sora font-bold text-xl tracking-tight text-black">
               {BRAND_INFO.name}
@@ -171,7 +147,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-            {navLinks.map((link, index) => {
+            {NAV_LINKS.map((link, index) => {
               const isActive =
                 activeSection === link.target ||
                 (link.target === 'pricing' && activeSection === 'services');
@@ -256,7 +232,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
           </div>
 
           <nav className="flex flex-col gap-4 mt-8" aria-label="Mobile Menu Links">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.target}
                 href={`#${link.target}`}

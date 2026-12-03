@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
-import { SERVICES } from '../data/content';
+import { SECTION_HEADERS, SERVICES } from '../data/content';
 import { ServiceItem } from '../types';
 
 interface ServicesSectionProps {
@@ -71,16 +71,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
           <div className="text-[#E63946] text-[12px] font-semibold uppercase tracking-[0.15em] mb-2 font-inter">
-            Clear Scopes & Rates
+            {SECTION_HEADERS.services.eyebrow}
           </div>
           <h2
             id="services-heading"
             className="font-sora font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
           >
-            Services & Transparent Pricing
+            {SECTION_HEADERS.services.title}
           </h2>
           <p className="font-inter text-[16px] text-[#666666] leading-relaxed">
-            Transparent pricing. Vetted professionals. Book exactly what your property needs.
+            {SECTION_HEADERS.services.subtitle}
           </p>
         </div>
 

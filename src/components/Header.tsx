@@ -168,7 +168,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
             <div className="w-8 h-8 flex items-center justify-center">
               <LogoMark svgRef={logoMarkRef} className="w-8 h-8" color="#000000" />
             </div>
-            <span className="font-sora font-bold text-xl tracking-tight text-black">
+            <span className="font-display font-bold text-xl tracking-tight text-black">
               {BRAND_INFO.name}
             </span>
           </button>
@@ -247,7 +247,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection = '', onNavigate }
           <div className="flex items-center justify-between pb-6 border-b border-[#E5E5E5]">
             <div className="flex items-center gap-2">
               <LogoMark className="w-6 h-6" color="#000000" />
-              <span className="font-sora font-bold text-lg text-[#000000]">{BRAND_INFO.name}</span>
+              <span className="font-display font-bold text-lg text-[#000000]">{BRAND_INFO.name}</span>
             </div>
             <button
               ref={drawerCloseBtnRef}

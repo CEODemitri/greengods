@@ -10,7 +10,7 @@ A crisp, conversion-focused landing page template built for local outdoor-care a
 - **Build Tool:** Vite 6
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Animation:** GSAP 3 (entrance timeline & micro-interactions, with `prefers-reduced-motion` support)
-- **Fonts:** Google Fonts (`Sora` & `Inter`)
+- **Fonts:** Google Fonts (`Playfair Display` & `Inter`)
 
 ---
 
@@ -33,7 +33,7 @@ High-contrast architectural palette built around pure white, obsidian black, neu
 
 ### 2. Typography
 
-- **Display & Headings:** `Sora` (`600`, `700`, `800`) — tight tracking (`-0.03em`) on headlines, uppercase edge-to-edge hero word (`BEAUTIFULER`) spanning the `max-w-7xl` container boundaries.
+- **Display & Headings:** `Playfair Display` (`600`, `700`, `800`, `900`) — sculptural high-contrast serif pairing classical stature with crisp modern tracking, including the edge-to-edge hero word (`BEAUTIFULER`).
 - **Body & UI:** `Inter` (`400`, `500`, `600`, `700`) — clean `1.6` line-height on body prose; wide uppercase tracking (`0.15em`–`0.22em`) on kickers, labels, and button text.
 
 ### 3. Elements
@@ -42,7 +42,7 @@ High-contrast architectural palette built around pure white, obsidian black, neu
 - **Hero Visual Integration:** Split white/black canvas meeting directly at the hero text baseline, paired with a single-column value proposition on the left and a custom green Greek-deity (`zeus`) portrait blended into the `#000000` ground on the right (hidden below `640px` for clean mobile legibility).
 - **Hairline Cards:** Flat surface hierarchy (`#F5F5F5` on `#FAFAFA`) with `1px` `#E5E5E5` borders (and `#E63946` highlight on featured services), zero nested boxes.
 - **Interactive Booking Flow:** Service cards pre-populate the booking dropdown and jump smoothly to `#booking`, with real-time price summary updates, inline validation, `localStorage` draft persistence, and a submission confirmation state.
-- **Custom Inline Icons:** Lightweight SVG icons (`src/components/Icons.tsx`) with zero external icon-pack runtime overhead in the main flow.
+- **Custom Inline Icons:** Lightweight SVG icons (`src/components/Icons.tsx`) featuring a custom emerald laurel-wreath & Zeus lightning bolt `LogoMark` (mirrored in the inline SVG favicon).
 
 ### 4. Architecture
 

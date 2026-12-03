@@ -37,8 +37,8 @@ export const Hero: React.FC<HeroProps> = ({
         }
         const textEl = bigTextRef.current.firstElementChild as HTMLElement | null;
         const fontSize = textEl ? parseFloat(window.getComputedStyle(textEl).fontSize) || 0 : 0;
-        // In Sora font, uppercase baseline sits ~11% above font box bottom
-        const baselineOffset = fontSize * 0.11;
+        // In Playfair Display with leading-none, uppercase baseline sits ~8.5% above font box bottom
+        const baselineOffset = fontSize * 0.085;
         const height = Math.round(top + bigTextRef.current.offsetHeight - baselineOffset);
         if (height > 0) {
           setSplitHeight(height);
@@ -227,7 +227,7 @@ export const Hero: React.FC<HeroProps> = ({
             className="w-full select-none overflow-hidden"
             aria-hidden="true"
           >
-            <span className="w-full flex justify-between items-baseline font-sora font-black font-extrabold text-[34px] min-[375px]:text-[42px] min-[440px]:text-[52px] sm:text-[76px] md:text-[98px] lg:text-[132px] xl:text-[166px] text-black [-webkit-text-stroke:1px_currentColor] sm:[-webkit-text-stroke:1.5px_currentColor] lg:[-webkit-text-stroke:2px_currentColor] [paint-order:stroke_fill] leading-none uppercase">
+            <span className="w-full flex justify-between items-baseline font-display font-black text-[34px] min-[375px]:text-[42px] min-[440px]:text-[52px] sm:text-[74px] md:text-[94px] lg:text-[126px] xl:text-[158px] text-black tracking-[-0.02em] leading-none uppercase">
               {HERO_CONTENT.displayWord.split('').map((char, index) => (
                 <span key={index} className="inline-block leading-none">
                   {char}
@@ -246,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="sm:col-span-7 flex flex-col justify-end pb-2 sm:pb-4 space-y-4 sm:space-y-5">
             <h1
               ref={leftHeadingRef}
-              className="font-sora text-[26px] min-[375px]:text-[28px] sm:text-[28px] md:text-[34px] lg:text-[42px] xl:text-[46px] 2xl:text-[50px] font-bold text-white leading-[1.15] sm:leading-[1.12] tracking-[-0.03em] [text-wrap:balance] max-w-[600px]"
+              className="font-display text-[26px] min-[375px]:text-[28px] sm:text-[28px] md:text-[34px] lg:text-[42px] xl:text-[46px] 2xl:text-[50px] font-bold text-white leading-[1.15] sm:leading-[1.12] tracking-[-0.02em] [text-wrap:balance] max-w-[600px]"
             >
               {HERO_CONTENT.headline}
             </h1>
@@ -330,7 +330,7 @@ export const Hero: React.FC<HeroProps> = ({
             ) : (
               <div className="w-full max-w-[360px] h-[340px] border border-[#222222] bg-[#0A0A0A] flex flex-col items-center justify-center p-6 text-center">
                 <LogoMark className="w-10 h-10 mb-3" color="#FFFFFF" />
-                <span className="font-sora text-xs uppercase tracking-[0.2em] text-white">
+                <span className="font-display text-xs uppercase tracking-[0.2em] text-white">
                   {BRAND_INFO.name}
                 </span>
               </div>

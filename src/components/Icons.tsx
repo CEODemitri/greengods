@@ -7,7 +7,7 @@ interface IconProps {
 
 /**
  * Geometric Brand Logo Mark
- * Minimal geometric mark combining a leaf shape with a precision architectural line.
+ * Symmetrical botanical laurel wreath framing a central Zeus lightning bolt.
  */
 export const LogoMark: React.FC<{
   className?: string;
@@ -17,7 +17,7 @@ export const LogoMark: React.FC<{
 }> = ({
   className = 'w-8 h-8',
   color = 'currentColor',
-  id = 'logo-leaf-mark',
+  id = 'logo-zeus-laurel-mark',
   svgRef,
 }) => (
   <svg
@@ -30,14 +30,19 @@ export const LogoMark: React.FC<{
     role="img"
     aria-label="GreenGods logo"
   >
+    {/* Left botanical laurel wing */}
+    <path d="M12 26.5C8.5 25 5.5 22 5.5 18C8.5 19 11 22 12 26.5Z" fill="#3A8E4C" />
+    <path d="M8.5 20C5 18 3.5 14 4.5 10C7.5 12 9.5 15.5 8.5 20Z" fill="#3A8E4C" />
+    <path d="M9 12C6.5 9.5 6 6 8.5 3.5C10.5 6 11 9 9 12Z" fill="#3A8E4C" />
+    {/* Right botanical laurel wing */}
+    <path d="M20 26.5C23.5 25 26.5 22 26.5 18C23.5 19 21 22 20 26.5Z" fill="#3A8E4C" />
+    <path d="M23.5 20C27 18 28.5 14 27.5 10C24.5 12 22.5 15.5 23.5 20Z" fill="#3A8E4C" />
+    <path d="M23 12C25.5 9.5 26 6 23.5 3.5C21.5 6 21 9 23 12Z" fill="#3A8E4C" />
+    {/* Central Zeus lightning bolt */}
     <path
-      d="M16 2L6 12C6 12 6 22 16 22C26 22 26 12 26 12L16 2Z"
-      stroke={color}
-      strokeWidth="2"
-      strokeLinecap="square"
+      d="M18 2.5L11.5 16.5H16L14 29.5L20.5 14.5H16.2L18 2.5Z"
+      fill={color}
     />
-    <path d="M16 2V22" stroke={color} strokeWidth="2" strokeLinecap="square" />
-    <path d="M6 12H26" stroke={color} strokeWidth="1" strokeDasharray="2 2" />
   </svg>
 );
 

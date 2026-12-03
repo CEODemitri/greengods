@@ -120,7 +120,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </div>
           <h2
             id="services-heading"
-            className="font-sora font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
+            className="font-display font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
           >
             {SECTION_HEADERS.services.title}
           </h2>
@@ -150,7 +150,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3 min-h-[32px]">
                     <h3
-                      className={`font-sora font-semibold text-[18px] leading-tight ${
+                      className={`font-display font-semibold text-[18px] leading-tight ${
                         isPopular ? 'text-white' : 'text-black'
                       }`}
                     >
@@ -182,7 +182,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   >
                     <div className="flex items-baseline justify-between mb-2">
                       <div className="flex items-baseline gap-1">
-                        <span className="font-sora font-bold text-[20px] text-[#E63946] tabular-nums">
+                        <span className="font-display font-bold text-[20px] text-[#E63946] tabular-nums">
                           {service.price}
                         </span>
                         <span

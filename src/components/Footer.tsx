@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               aria-label={`${BRAND_INFO.name} home`}
             >
               <LogoMark className="w-6 h-6" color="#FFFFFF" />
-              <span className="font-sora font-bold text-xl text-white tracking-[-0.02em]">
+              <span className="font-display font-bold text-xl text-white tracking-[-0.02em]">
                 {BRAND_INFO.name}
               </span>
             </button>
@@ -90,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Col 2: Navigation Links */}
           <div className="flex flex-col">
-            <div className="font-sora font-semibold text-[11px] uppercase tracking-[0.15em] text-[#E63946] mb-4">
+            <div className="font-display font-semibold text-[11px] uppercase tracking-[0.15em] text-[#E63946] mb-4">
               Quick Navigation
             </div>
             <nav className="flex flex-col gap-3" aria-label="Footer Links">
@@ -115,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Col 3: Contact Details */}
           <div className="flex flex-col">
-            <div className="font-sora font-semibold text-[11px] uppercase tracking-[0.15em] text-[#E63946] mb-4">
+            <div className="font-display font-semibold text-[11px] uppercase tracking-[0.15em] text-[#E63946] mb-4">
               Contact & Dispatch
             </div>
             <div className="flex flex-col gap-3 font-inter text-[14px] text-white">
@@ -140,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Col 4: Guarantee & Service Commitment */}
           <div className="flex flex-col">
-            <div className="font-sora font-semibold text-[11px] uppercase tracking-[0.15em] text-[#E63946] mb-4">
+            <div className="font-display font-semibold text-[11px] uppercase tracking-[0.15em] text-[#E63946] mb-4">
               {BRAND_INFO.guaranteeTitle}
             </div>
             <p className="font-inter text-[13px] text-white text-opacity-80 leading-relaxed mb-4">

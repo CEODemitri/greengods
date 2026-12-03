@@ -102,7 +102,7 @@ export const HowItWorks: React.FC = () => {
           </div>
           <h2
             id="how-it-works-heading"
-            className="font-sora font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
+            className="font-display font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
           >
             {SECTION_HEADERS.howItWorks.title}
           </h2>
@@ -132,12 +132,12 @@ export const HowItWorks: React.FC = () => {
                 id={`step-${step.number}`}
               >
                 {/* Step Number masked cleanly over connecting rule */}
-                <div className="bg-white pr-4 font-sora font-bold text-[36px] sm:text-[40px] text-[#E63946] leading-none mb-5 select-none tabular-nums">
+                <div className="bg-white pr-4 font-display font-bold text-[36px] sm:text-[40px] text-[#E63946] leading-none mb-5 select-none tabular-nums">
                   {step.number}
                 </div>
 
                 {/* Step Title */}
-                <h3 className="font-sora font-semibold text-[16px] uppercase tracking-wider text-black mb-3">
+                <h3 className="font-display font-semibold text-[16px] uppercase tracking-wider text-black mb-3">
                   {step.title}
                 </h3>
 

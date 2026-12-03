@@ -244,7 +244,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           </div>
           <h2
             id="booking-heading"
-            className="font-sora font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
+            className="font-display font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
           >
             {SECTION_HEADERS.booking.title}
           </h2>
@@ -265,7 +265,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               <CheckmarkIcon className="w-6 h-6 text-[#E63946]" />
             </div>
 
-            <h3 className="font-sora font-bold text-2xl text-black mb-3">
+            <h3 className="font-display font-bold text-2xl text-black mb-3">
               Booking Request Received
             </h3>
 
@@ -274,7 +274,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
             </p>
 
             <div className="bg-[#F5F5F5] border border-[#E5E5E5] p-5 text-left mb-8 text-sm font-inter">
-              <div className="font-sora font-semibold text-black mb-2">
+              <div className="font-display font-semibold text-black mb-2">
                 Confirmed Request Details:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#666666]">
@@ -528,7 +528,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               className="lg:col-span-5 bg-[#F5F5F5] border border-[#E5E5E5] card-shadow p-6 sm:p-8 flex flex-col justify-between sticky top-24"
             >
               <div>
-                <h3 className="font-sora font-semibold text-[18px] text-black pb-4 border-b border-[#E5E5E5] mb-6">
+                <h3 className="font-display font-semibold text-[18px] text-black pb-4 border-b border-[#E5E5E5] mb-6">
                   Booking Summary
                 </h3>
 
@@ -567,7 +567,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <div className="text-xs font-inter uppercase text-[#666666] tracking-wider mb-1">
                     Estimated Total
                   </div>
-                  <div className="font-sora font-bold text-[24px] sm:text-[28px] text-[#E63946]">
+                  <div className="font-display font-bold text-[24px] sm:text-[28px] text-[#E63946]">
                     {currentService.price}
                   </div>
                   <div className="text-[12px] font-inter text-[#666666] mt-1">

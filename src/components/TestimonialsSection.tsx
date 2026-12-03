@@ -63,7 +63,7 @@ export const TestimonialsSection: React.FC = () => {
           </div>
           <h2
             id="testimonials-heading"
-            className="font-sora font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
+            className="font-display font-bold text-[32px] sm:text-[36px] text-black tracking-tight mb-4"
           >
             {SECTION_HEADERS.testimonials.title}
           </h2>
@@ -113,7 +113,7 @@ export const TestimonialsSection: React.FC = () => {
                   }`}
                 >
                   <div
-                    className={`font-sora font-semibold text-[15px] ${
+                    className={`font-display font-semibold text-[15px] ${
                       isSpotlight ? 'text-white' : 'text-black'
                     }`}
                   >
